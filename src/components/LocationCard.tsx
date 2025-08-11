@@ -1,11 +1,21 @@
 import React from "react";
+import { Paper, Typography } from "@mui/material";
 import type { Location } from "../services/locationService";
 
-export const LocationCard: React.FC<{ location: Location }> = ({ location }) => {
-  return (
-    <div className="p-4 border rounded shadow-sm">
-      <h3 className="font-semibold">{location.name}</h3>
-      <p className="text-sm text-gray-600">{location.code}</p>
-    </div>
-  );
-};
+const API_BASE_URL = "http://127.0.0.1:8000";
+
+interface LocationCardProps {
+  location: Location;
+  onClick?: () => void;
+}
+
+export const LocationCard: React.FC<LocationCardProps> = ({ location, onClick }) => (
+  <Paper onClick={onClick} sx={{ cursor: 'pointer', p: 2 }}>
+    <Typography variant="h6">{location.name}</Typography>
+    {/* <img
+      src={location.image ? `${API_BASE_URL}/storage/${location.image}` : '/placeholder.png'}
+      alt={location.name}
+      style={{ width: '100%', height: 'auto' }}
+    /> */}
+  </Paper>
+);

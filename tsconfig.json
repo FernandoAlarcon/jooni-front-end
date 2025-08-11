@@ -5,8 +5,13 @@
     { "path": "./tsconfig.node.json" }
   ],
   "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "moduleResolution": "node",
     "strict": true,
-    "sourceMap": true,
-    "noEmitOnError": false
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
   }
 }

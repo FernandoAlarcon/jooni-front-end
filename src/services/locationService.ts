@@ -1,5 +1,13 @@
 import axios from "axios";
 
+
+/**
+ * fetchLocations
+ * - params: filtros/paginación
+ * - signal: AbortSignal para cancelar la petición si el componente se desmonta
+ * - useMockOnFail: si true y hay error de red, devuelve datos mock para pruebas.
+ */
+
 export interface Location {
   id: number;
   name: string;
@@ -19,25 +27,42 @@ export interface FetchLocationsResponse {
   page?: number;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
+export interface CreateLocationDTO {
+  name: string;
+  code: string;
+  image: string;
+}
 
-/**
- * fetchLocations
- * - params: filtros/paginación
- * - signal: AbortSignal para cancelar la petición si el componente se desmonta
- * - useMockOnFail: si true y hay error de red, devuelve datos mock para pruebas.
- */
+const API_BASE_URL = "http://127.0.0.1:8000";
+const API_KEY = "locations-manager";  // tu clave API secreta
+
+export const createLocation = async (data: FormData): Promise<void> => {
+  try {
+    const res = await axios.post(`${API_BASE_URL}/api/v1/locations`, data , {
+      headers: {
+        'X-API-KEY': API_KEY
+      } 
+    });
+    return res.data.data; // Laravel Resource devuelve { data: {...} }
+  } catch (err: any) {
+    console.error("❌ [service] createLocation error:", err?.message ?? err);
+    throw err;
+  }
+}
+
 export async function fetchLocations(
   params: FetchLocationsParams = {},
   signal?: AbortSignal,
   useMockOnFail = true
-): Promise<FetchLocationsResponse> {
-  console.log("📡 [service] fetchLocations ->", params);
+): Promise<FetchLocationsResponse> { 
 
   try {
     const res = await axios.get(`${API_BASE_URL}/api/v1/locations`, {
       params,
-      signal
+      signal,
+      headers: {
+        'X-API-KEY': API_KEY
+      }
     });
 
     const apiData = res.data;
