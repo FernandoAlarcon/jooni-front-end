@@ -12,11 +12,6 @@
     "watch": "tsc -w",
     "test": "jest --watchAll"
   },
-  "jest": {
-      "preset": "ts-jest",
-      "testEnvironment": "jsdom",
-      "setupFilesAfterEnv": ["<rootDir>/jest.setup.ts"]
-  },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",

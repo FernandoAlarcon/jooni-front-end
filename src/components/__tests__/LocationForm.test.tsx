@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { LocationForm } from '../LocationForm';
+import { MemoryRouter } from 'react-router-dom';
 
 
 // Mock del servicio para evitar llamadas reales
@@ -17,13 +18,21 @@ describe('LocationForm', () => {
   });
 
   test('renderiza el formulario con campos nombre y código', () => {
-    render(<LocationForm />);
+    render(
+      <MemoryRouter>
+        <LocationForm />
+      </MemoryRouter>
+    );
     expect(screen.getByLabelText(/Nombre/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Código/i)).toBeInTheDocument();
   });
 
   test('muestra errores de validación si se envía vacío', async () => {
-    render(<LocationForm />);
+    render(
+      <MemoryRouter>
+        <LocationForm />
+      </MemoryRouter>
+    );
 
     fireEvent.click(screen.getByRole('button', { name: /Crear ubicación/i }));
 
@@ -32,7 +41,11 @@ describe('LocationForm', () => {
   });
 
   test('envía datos correctamente y muestra mensaje de éxito', async () => {
-    render(<LocationForm />);
+    render(
+      <MemoryRouter>
+        <LocationForm />
+      </MemoryRouter>
+    );
 
     fireEvent.change(screen.getByLabelText(/Nombre/i), { target: { value: 'Sede Central' } });
     fireEvent.change(screen.getByLabelText(/Código/i), { target: { value: 'SC001' } });

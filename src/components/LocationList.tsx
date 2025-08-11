@@ -3,13 +3,14 @@ import { LocationCard } from "./LocationCard";
 import { fetchLocations } from "../services/locationService";
 import type { Location } from "../services/locationService";
 import { useNavigate } from "react-router-dom"; 
-import { LocationModal } from "./LocationModal.tsx";
+import { LocationModal } from "./LocationModal";
+import Grid from '@mui/material/Grid';
+import * as Mui from '@mui/material';
 
 import {
   Box,
   Button,
-  CircularProgress,
-  Grid,
+  CircularProgress, 
   Stack,
   TextField,
   Typography,
@@ -43,7 +44,7 @@ export const LocationList: React.FC = () => {
       try {
         const data = await fetchLocations({ page, ...filters }, signal, true);
         setLocations(data.results ?? []);
-        setTotalPages(data.totalPages ?? 1);
+        //setTotalPages(data.totalPages ?? 1);
       } catch (err: any) {
         setError(err?.message ?? "Error desconocido");
       } finally {
@@ -165,13 +166,16 @@ export const LocationList: React.FC = () => {
         </Typography>
       )}
 
-      <Grid container spacing={3}>
+      <Mui.Grid container spacing={3}>
         {locations.map((location) => (
-          <Grid key={location.id} item xs={12} sm={6} md={4}>
+          <Grid
+            key={location.id}
+            {...{ item: true, xs: 12, sm: 6, md: 4 }}
+          >
             <LocationCard location={location} onClick={() => handleOpenModal(location)} />
           </Grid>
         ))}
-      </Grid>
+      </Mui.Grid>
 
 
       <Stack
